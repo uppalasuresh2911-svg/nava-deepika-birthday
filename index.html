@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nava Deepika - Birthday Surprise</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle, #302044, #100b19);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* INTRO */
+
+.intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: radial-gradient(circle, #493052, #100b19 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+    opacity: 1;
+    transition: opacity .8s ease;
+}
+
+.start-btn {
+    padding: 15px 30px;
+    border: 1px solid #d9b56d;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #9b6a2d, #f0d59b);
+    color: #26152b;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #d9b56d55;
+}
+
+.intro-content {
+    display: none;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.intro-content.show { display: block; }
+
+.happy {
+    color: #e8d2a0;
+    font-size: clamp(25px, 6vw, 42px);
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+    text-shadow: 0 1px 5px #8c6a36;
+    animation: happyReveal 1.5s ease-out both;
+}
+
+.name {
+    color: #e9bd68;
+    font-size: clamp(38px, 9vw, 72px);
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 5px #6c4922, 0 0 12px #b88a42;
+    animation:
+        nameReveal 1.8s ease-out 1s both,
+        softGlow 3s ease-in-out 2.8s infinite alternate;
+}
+
+.message {
+    color: #e7d9bd;
+    font-size: clamp(14px, 3.5vw, 19px);
+    letter-spacing: 2px;
+    margin-top: 24px;
+    animation: fadeIn 2s ease 2s both;
+}
+
+.sparkle {
+    position: absolute;
+    color: #e8d2a0;
+    font-size: 18px;
+    animation: sparkle 3s infinite alternate;
+}
+
+.s1 { top: -55px; left: 5%; }
+.s2 { top: -40px; right: 5%; animation-delay: .5s; }
+.s3 { bottom: -55px; left: 15%; animation-delay: 1s; }
+.s4 { bottom: -45px; right: 15%; animation-delay: .8s; }
+.s5 { top: 50%; left: -5%; animation-delay: .3s; }
+.s6 { top: 50%; right: -5%; animation-delay: 1.2s; }
+
+/* PARTICLES */
+
+.particle {
+    position: absolute;
+    color: #e6c783;
+    pointer-events: none;
+    animation: particleFloat linear forwards;
+}
+
+.petal {
+    position: absolute;
+    top: -40px;
+    pointer-events: none;
+    animation: petalFall linear forwards;
+}
+
+/* PHOTO SCENE */
+
+.photo-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 8;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 22px;
+    background:
+        radial-gradient(circle at center, #684b55 0%, #38233e 48%, #100b19 100%);
+    opacity: 0;
+    overflow: hidden;
+}
+
+.photo-scene.show {
+    display: flex;
+    animation: sceneIn .8s ease forwards;
+}
+
+.photo-scene::before {
+    content: "";
+    position: absolute;
+    width: 75vw;
+    height: 75vw;
+    max-width: 500px;
+    max-height: 500px;
+    border-radius: 50%;
+    background: #f0c879;
+    filter: blur(90px);
+    opacity: .13;
+    animation: goldenLight 4s ease-in-out infinite alternate;
+}
+
+.photo-frame {
+    position: relative;
+    z-index: 2;
+    width: min(78vw, 340px);
+    max-height: 55vh;
+    padding: 8px;
+    border: 2px solid #f0d59b;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg, #fff0bb, #9b6a2d, #f0d59b, #8b5a27
+    );
+    box-shadow:
+        0 0 12px #f0d59b,
+        0 0 30px #d9b56d88,
+        0 0 65px #d9b56d44;
+    animation:
+        photoReveal 1.2s cubic-bezier(.2,.8,.2,1) both,
+        photoGlow 3s ease-in-out 1.2s infinite alternate;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    max-height: 52vh;
+    object-fit: contain;
+    border-radius: 13px;
+    filter: brightness(1.12) contrast(1.06);
+}
+
+.photo-message {
+    position: relative;
+    z-index: 2;
+    margin-top: 22px;
+    color: #f0d59b;
+    font-size: clamp(19px, 4.5vw, 27px);
+    line-height: 1.5;
+    text-shadow: 0 1px 8px #8b6a3c;
+    animation: textReveal 1.5s ease .5s both;
+}
+
+.photo-sub {
+    position: relative;
+    z-index: 2;
+    color: #f5dfc5;
+    margin-top: 10px;
+    font-size: 15px;
+    animation: textReveal 1.5s ease 1s both;
+}
+
+/* PHOTO SPARKLES */
+
+.photo-sparkle {
+    position: absolute;
+    z-index: 3;
+    color: #ffe7a7;
+    pointer-events: none;
+    animation: photoSparkle 2s ease-in-out infinite alternate;
+}
+
+.ps1 { top: 15%; left: 12%; font-size: 24px; }
+.ps2 { top: 25%; right: 12%; font-size: 18px; animation-delay: .5s; }
+.ps3 { bottom: 20%; left: 15%; font-size: 20px; animation-delay: 1s; }
+.ps4 { bottom: 25%; right: 14%; font-size: 25px; animation-delay: .7s; }
+.ps5 { top: 50%; left: 5%; font-size: 15px; animation-delay: 1.2s; }
+.ps6 { top: 48%; right: 5%; font-size: 17px; animation-delay: .3s; }
+
+/* MAIN VIDEO */
+
+.main {
+    display: none;
+    padding: 35px 15px;
+}
+
+.main.show {
+    display: block;
+    animation: fadeIn 1s ease both;
+}
+
+h1 {
+    color: #e9bd68;
+    text-shadow: 0 0 8px #8b6a3c;
+}
+
+.tagline {
+    color: #f5dfc5;
+    margin-bottom: 25px;
+}
+
+.video-frame {
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 7px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #d9b56d, #8b5a27, #d9b56d);
+    box-shadow: 0 0 18px #8b6a3c;
+}
+
+video {
+    display: block;
+    width: 100%;
+    border-radius: 13px;
+}
+
+.caption {
+    color: #e9bd68;
+    margin-top: 22px;
+    font-size: 17px;
+}
+
+.play-btn {
+    display: none;
+    margin: 18px auto;
+    padding: 13px 25px;
+    border: 1px solid #d9b56d;
+    border-radius: 25px;
+    background: #d9b56d;
+    color: #211426;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* FINAL MESSAGE SCENE */
+
+.final-scene {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 25px 20px;
+    overflow-y: auto;
+    background:
+        radial-gradient(circle at center, #49304f 0%, #21152e 48%, #0b0812 100%);
+    opacity: 0;
+}
+
+.final-scene.show {
+    display: flex;
+    animation: finalFade 1.5s ease forwards;
+}
+
+.final-light {
+    position: absolute;
+    width: 80vw;
+    height: 80vw;
+    max-width: 550px;
+    max-height: 550px;
+    border-radius: 50%;
+    background: #e6b85f;
+    filter: blur(100px);
+    opacity: .13;
+    animation: finalLight 4s ease-in-out infinite alternate;
+}
+
+.final-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+}
+
+.final-heart {
+    color: #f5c979;
+    font-size: 38px;
+    margin-bottom: 16px;
+    animation: heartGlow 2.5s ease-in-out infinite alternate;
+    text-shadow: 0 0 18px #e9bd68;
+}
+
+.final-heading {
+    color: #f4d99e;
+    font-size: clamp(23px, 5vw, 34px);
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 15px #d9b56d;
+    animation: textReveal 1.5s ease both;
+}
+
+.final-name {
+    color: #f0c878;
+    font-size: clamp(25px, 6vw, 38px);
+    font-weight: bold;
+    margin-bottom: 22px;
+    text-shadow: 0 0 15px #d9b56d;
+    animation: textReveal 1.5s ease .5s both;
+}
+
+.final-message {
+    color: #f5e8d4;
+    font-size: clamp(15px, 3.8vw, 18px);
+    line-height: 1.8;
+    letter-spacing: .3px;
+    text-shadow: 0 1px 8px #00000066;
+    animation: textReveal 2s ease 1s both;
+}
+
+.final-message p {
+    margin: 10px 0;
+}
+
+.final-wish {
+    color: #f5d48b;
+    font-size: clamp(19px, 4.5vw, 26px);
+    font-weight: bold;
+    line-height: 1.6;
+    margin-top: 30px;
+    padding: 0 5px;
+    text-shadow:
+        0 0 8px #d9b56d,
+        0 0 20px #d9b56d,
+        0 0 35px #9b6a2d;
+    animation: finalWish 2.5s ease 4s both, wishGlow 2s ease-in-out 6.5s infinite alternate;
+}
+
+.final-sparkle {
+    position: absolute;
+    color: #f5d48b;
+    pointer-events: none;
+    animation: sparkle 2s infinite alternate;
+}
+
+.fs1 { top: 12%; left: 12%; font-size: 23px; }
+.fs2 { top: 22%; right: 10%; font-size: 18px; animation-delay: .5s; }
+.fs3 { bottom: 17%; left: 12%; font-size: 22px; animation-delay: 1s; }
+.fs4 { bottom: 20%; right: 12%; font-size: 25px; animation-delay: .7s; }
+.fs5 { top: 50%; left: 5%; font-size: 16px; animation-delay: .3s; }
+.fs6 { top: 48%; right: 5%; font-size: 18px; animation-delay: 1.2s; }
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff9bc4;
+    animation: heartFloat 7s linear forwards;
+    pointer-events: none;
+    z-index: 20;
+}
+
+/* ANIMATIONS */
+
+@keyframes happyReveal {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nameReveal {
+    0% { opacity: 0; transform: scale(.35); }
+    65% { opacity: 1; transform: scale(1.1); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes softGlow {
+    from { text-shadow: 0 2px 5px #6c4922, 0 0 8px #b88a42; }
+    to { text-shadow: 0 2px 5px #6c4922, 0 0 15px #d2aa63; }
+}
+
+@keyframes sparkle {
+    from { opacity: .3; transform: scale(.8); }
+    to { opacity: .8; transform: scale(1.15); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes particleFloat {
+    from { transform: translateY(0) scale(.6); opacity: 0; }
+    20% { opacity: .65; }
+    to { transform: translateY(-220px) scale(1.1); opacity: 0; }
+}
+
+@keyframes petalFall {
+    from { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: .9; }
+    to { transform: translateY(110vh) rotate(500deg); opacity: 0; }
+}
+
+@keyframes sceneIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes photoReveal {
+    from { opacity: 0; transform: scale(.65) translateY(25px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes photoGlow {
+    from {
+        box-shadow: 0 0 12px #f0d59b, 0 0 25px #d9b56d66;
+    }
+    to {
+        box-shadow: 0 0 20px #fff0bb, 0 0 45px #d9b56d, 0 0 70px #d9b56d55;
+    }
+}
+
+@keyframes goldenLight {
+    from { transform: scale(.8); opacity: .08; }
+    to { transform: scale(1.2); opacity: .2; }
+}
+
+@keyframes textReveal {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes photoSparkle {
+    from { opacity: .2; transform: scale(.7) rotate(0deg); }
+    to { opacity: 1; transform: scale(1.3) rotate(35deg); }
+}
+
+@keyframes heartFloat {
+    from { transform: translateY(0); opacity: 0; }
+    20% { opacity: .8; }
+    to { transform: translateY(-110vh); opacity: 0; }
+}
+
+@keyframes finalFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes finalLight {
+    from { transform: scale(.8); opacity: .08; }
+    to { transform: scale(1.2); opacity: .2; }
+}
+
+/* SOFT GOLDEN HEART GLOW */
+
+@keyframes heartGlow {
+    from {
+        opacity: .65;
+        text-shadow: 0 0 10px #d9b56d;
+    }
+    to {
+        opacity: 1;
+        text-shadow: 0 0 25px #fff0bb, 0 0 40px #d9b56d;
+    }
+}
+
+@keyframes finalWish {
+    from { opacity: 0; transform: translateY(25px) scale(.85); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes wishGlow {
+    from { text-shadow: 0 0 8px #d9b56d, 0 0 15px #9b6a2d; }
+    to { text-shadow: 0 0 12px #fff0bb, 0 0 28px #d9b56d, 0 0 40px #9b6a2d; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+    <button class="start-btn" id="startBtn" onclick="startSurprise()">
+        Tap to start ❤️
+    </button>
+
+    <div class="intro-content" id="introContent">
+
+        <span class="sparkle s1">✦</span>
+        <span class="sparkle s2">✧</span>
+        <span class="sparkle s3">✨</span>
+        <span class="sparkle s4">✦</span>
+        <span class="sparkle s5">✧</span>
+        <span class="sparkle s6">✨</span>
+
+        <div class="happy">HAPPY BIRTHDAY</div>
+        <div class="name">Nava Deepika</div>
+        <div class="message">You are one of a kind… ❤️</div>
+
+    </div>
+</div>
+
+<!-- INTRO MUSIC -->
+
+<audio id="introMusic" src="intro.m4a" preload="auto"></audio>
+
+<!-- SPECIAL PHOTO -->
+
+<div class="photo-scene" id="photoScene">
+
+    <span class="photo-sparkle ps1">✦</span>
+    <span class="photo-sparkle ps2">✨</span>
+    <span class="photo-sparkle ps3">✧</span>
+    <span class="photo-sparkle ps4">✦</span>
+    <span class="photo-sparkle ps5">✨</span>
+    <span class="photo-sparkle ps6">✧</span>
+
+    <div class="photo-frame">
+        <img src="photos/special.png" alt="Special Birthday Memory">
+    </div>
+
+    <div class="photo-message">
+        Some moments become memories…<br>
+        And some people make them beautiful ❤️
+    </div>
+
+    <div class="photo-sub">
+        A little surprise for you… ✨
+    </div>
+
+</div>
+
+<!-- BIRTHDAY VIDEO -->
+
+<div class="main" id="mainPage">
+
+    <h1>Happy Birthday ❤️</h1>
+
+    <p class="tagline">
+        A Little Moment, A Beautiful Memory… ✨
+    </p>
+
+    <div class="video-frame">
+
+        <video id="birthdayVideo" controls playsinline preload="auto">
+            <source src="birthday.mp4" type="video/mp4">
+        </video>
+
+    </div>
+
+    <button class="play-btn" id="playBtn" onclick="playBirthdayVideo()">
+        Play Birthday Video ❤️
+    </button>
+
+    <div class="caption">
+        Made of beautiful memories ✨
+    </div>
+
+</div>
+
+<!-- FINAL HEARTFELT MESSAGE -->
+
+<div class="final-scene" id="finalScene">
+
+    <div class="final-light"></div>
+
+    <span class="final-sparkle fs1">✦</span>
+    <span class="final-sparkle fs2">✨</span>
+    <span class="final-sparkle fs3">✧</span>
+    <span class="final-sparkle fs4">✦</span>
+    <span class="final-sparkle fs5">✨</span>
+    <span class="final-sparkle fs6">✧</span>
+
+    <div class="final-content">
+
+        <div class="final-heart">♥</div>
+
+        <div class="final-heading">
+            A Little Message For You…
+        </div>
+
+        <div class="final-name">
+            Nava Deepika ❤️
+        </div>
+
+        <div class="final-message">
+
+            <p>
+                On your special day, I just want to wish you
+                endless happiness, beautiful memories,
+                and all the success you dream of.
+            </p>
+
+            <p>
+                You are truly a special person, and I'm grateful
+                that life gave me a chance to know you.
+            </p>
+
+            <p>
+                Some people bring a smile just by being themselves —
+                and you are one of them.
+            </p>
+
+            <p>
+                May your smile never fade, may your heart always
+                stay happy, and may every little dream of yours
+                come true.
+            </p>
+
+            <p>
+                No matter where life takes you, always remember
+                how special and wonderful you are.
+            </p>
+
+            <p>
+                Keep smiling, keep shining, and keep being YOU! ✨
+            </p>
+
+        </div>
+
+        <div class="final-wish">
+            Once Again… ❤️<br>
+            Wishing You Many More Happy Birthdays! ✨
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let started = false;
+let particleTimer;
+let petalTimer;
+
+function startSurprise() {
+
+    if (started) return;
+    started = true;
+
+    const intro = document.getElementById("intro");
+    const content = document.getElementById("introContent");
+    const button = document.getElementById("startBtn");
+    const music = document.getElementById("introMusic");
+
+    button.style.display = "none";
+    content.classList.add("show");
+
+    // Intro music during name animation
+    music.currentTime = 0;
+    music.play().catch(() => {});
+
+    particleTimer = setInterval(createParticle, 600);
+    petalTimer = setInterval(createPetal, 900);
+
+    // Photo transition after name reveal
+    setTimeout(() => {
+
+        clearInterval(particleTimer);
+        clearInterval(petalTimer);
+
+        // Stop intro music when photo appears
+        music.pause();
+        music.currentTime = 0;
+
+        showPhotoMoment();
+
+        intro.style.opacity = "0";
+
+        setTimeout(() => {
+            intro.style.display = "none";
+        }, 800);
+
+    }, 4200);
+}
+
+function showPhotoMoment() {
+
+    const photoScene = document.getElementById("photoScene");
+
+    photoScene.classList.add("show");
+
+    // Photo stays for 6 seconds
+    setTimeout(() => {
+
+        photoScene.style.transition = "opacity .8s ease";
+        photoScene.style.opacity = "0";
+
+        setTimeout(() => {
+
+            photoScene.style.display = "none";
+
+            document.getElementById("mainPage").classList.add("show");
+
+            playBirthdayVideo();
+
+        }, 800);
+
+    }, 6000);
+}
+
+function playBirthdayVideo() {
+
+    const video = document.getElementById("birthdayVideo");
+    const playButton = document.getElementById("playBtn");
+
+    // If video is muted, button click turns sound on
+    if (video.muted) {
+        video.muted = false;
+    }
+
+    video.play().then(() => {
+
+        playButton.style.display = "none";
+
+    }).catch(() => {
+
+        // Try muted autoplay if sound autoplay is blocked
+        video.muted = true;
+
+        video.play().then(() => {
+
+            playButton.textContent = "Tap for sound ❤️";
+            playButton.style.display = "block";
+
+        }).catch(() => {
+
+            playButton.textContent = "Play Birthday Video ❤️";
+            playButton.style.display = "block";
+
+        });
+
+    });
+}
+
+// Hide button when video starts
+document.getElementById("birthdayVideo").addEventListener("play", function() {
+    document.getElementById("playBtn").style.display = "none";
+});
+
+// Show final message after video finishes
+document.getElementById("birthdayVideo").addEventListener("ended", function() {
+
+    document.getElementById("mainPage").style.display = "none";
+
+    const finalScene = document.getElementById("finalScene");
+    finalScene.classList.add("show");
+
+});
+
+function createParticle() {
+
+    const intro = document.getElementById("intro");
+    const p = document.createElement("span");
+
+    p.className = "particle";
+    p.textContent = "✦";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.top = (35 + Math.random() * 60) + "%";
+    p.style.fontSize = (8 + Math.random() * 9) + "px";
+    p.style.animationDuration = (2 + Math.random() * 2) + "s";
+
+    intro.appendChild(p);
+
+    setTimeout(() => p.remove(), 4500);
+}
+
+function createPetal() {
+
+    const intro = document.getElementById("intro");
+    const p = document.createElement("span");
+
+    p.className = "petal";
+    p.textContent = "🌸";
+    p.style.left = Math.random() * 100 + "%";
+    p.style.fontSize = (16 + Math.random() * 15) + "px";
+    p.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+    intro.appendChild(p);
+
+    setTimeout(() => p.remove(), 7500);
+}
+
+function createHeart() {
+
+    const heart = document.createElement("div");
+
+    heart.className = "heart";
+    heart.innerHTML = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7000);
+}
+
+setInterval(createHeart, 900);
+
+</script>
+
+</body>
+</html>
